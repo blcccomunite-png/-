@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>𝗧𝗔𝗪𝗦𝗜𝗙 𝗡𝗨𝗠𝗕𝗘𝗥 𝗦𝗛𝗢𝗧</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: #000; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        iframe { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 1;
+        }
+        
+        /* প্রিমিয়াম গ্লাস-মরফিজম এবং নিয়ন বর্ডার বক্স */
+        #predictionBox {
+            position: fixed; top: 150px; left: 50px; width: 240px;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 210, 255, 0.5);
+            border-radius: 20px; z-index: 99999;
+            touch-action: none; text-align: center; padding: 25px 20px; color: white;
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.05);
+        }
+        
+        /* প্রিমিয়াম গোল্ডেন ও রেড টেক্সট শ্যাডো */
+        #boxTitle { 
+            font-size: 19px; 
+            font-weight: 900; 
+            color: #ffcc00; 
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.6), 2px 2px 4px #ff3333; 
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        
+        .res-val { font-size: 32px; font-weight: 900; margin: 15px 0; text-shadow: 0 0 10px currentColor; }
+        .big { color: #00ff88; } .small { color: #ff3333; }
+        .timer { font-size: 30px; color: #ffcc00; font-weight: bold; margin: 12px 0; text-shadow: 0 0 8px rgba(255, 204, 0, 0.5); }
+        
+        /* টেলিগ্রাম বক্স স্টাইল */
+        .tg-box { 
+            background: rgba(0, 210, 255, 0.1); 
+            padding: 10px; 
+            border-radius: 12px; 
+            margin: 15px 0; 
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            transition: 0.3s;
+        }
+        .tg-box:hover { background: rgba(0, 210, 255, 0.2); }
+        .tg-btn { color: #00d2ff; text-decoration: none; font-weight: bold; font-size: 14px; letter-spacing: 0.5px; }
+        
+        /* বাটন ও ইনপুট স্টাইল */
+        .hide-btn { background: #ff4757; color: white; border: none; padding: 10px 25px; border-radius: 12px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4); }
+        
+        input[type="text"] {
+            width: 85%; padding: 10px; margin-bottom: 15px; border-radius: 8px; 
+            border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); 
+            color: #fff; text-align: center; font-size: 15px; outline: none;
+        }
+        input[type="text"]:focus { border-color: #00d2ff; box-shadow: 0 0 10px rgba(0, 210, 255, 0.5); }
+        
+        .activate-btn { 
+            width: 93%; padding: 10px; background: linear-gradient(135deg, #00d2ff, #00ff88); 
+            border: none; border-radius: 8px; font-weight: bold; color: #000; 
+            cursor: pointer; font-size: 15px; box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+        }
+        
+        /* প্রিমিয়াম ফ্লোটিং বাটন */
+        #rcFloating {
+            position: fixed; bottom: 30px; right: 30px; width: 65px; height: 65px;
+            background: linear-gradient(135deg, #00d2ff, #00ff88); color: #000; border-radius: 50%;
+            display: none; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 15px; cursor: pointer; 
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.6); z-index: 100000;
+        }
+    </style>
+</head>
+<body>
+
+<iframe src="https://dkwln9.com/#/register?invitationCode=0827751139642"></iframe>
+
+<div id="predictionBox">
+    <div id="boxTitle">𝗧𝗔𝗪𝗦𝗜𝗙 𝗡𝗨𝗠𝗕𝗘𝗥 𝗦𝗛𝗢𝗧</div>
+    
+    <div id="loginUI">
+        <input type="text" id="accessKey" placeholder="ENTER PASS">
+        <button class="activate-btn" onclick="checkKey()">ACTIVATE</button>
+    </div>
+    
+    <div id="predictionUI" style="display:none;">
+        <div id="p_val" class="res-val">---</div>
+        <div class="timer" id="timer">01:00</div>
+        <div class="tg-box"><a href="https://t.me/Dkwin_GX" target="_blank" class="tg-btn">JOIN TELEGRAM</a></div>
+        <button class="hide-btn" onclick="hideTool()">HIDE</button>
+    </div>
+</div>
+
+<div id="rcFloating" onclick="showTool()">BOSS</div>
+
+<script>
+    const box = document.getElementById("predictionBox");
+    const floating = document.getElementById("rcFloating");
+
+    function hideTool() { box.style.display = "none"; floating.style.display = "flex"; }
+    function showTool() { box.style.display = "block"; floating.style.display = "none"; }
+
+    let active = false, currentX, currentY, initialX, initialY, xOffset = 0, yOffset = 0;
+    box.addEventListener("touchstart", dragStart, {passive: false});
+    box.addEventListener("mousedown", dragStart);
+    document.addEventListener("touchend", dragEnd);
+    document.addEventListener("mouseup", dragEnd);
+    document.addEventListener("touchmove", drag, {passive: false});
+    document.addEventListener("mousemove", drag);
+
+    function dragStart(e) {
+        let event = e.type === "touchstart" ? e.touches[0] : e;
+        initialX = event.clientX - xOffset;
+        initialY = event.clientY - yOffset;
+        active = true;
+    }
+    function dragEnd() { initialX = currentX; initialY = currentY; active = false; }
+    function drag(e) {
+        if (active) {
+            e.preventDefault();
+            let event = e.type === "touchmove" ? e.touches[0] : e;
+            currentX = event.clientX - initialX;
+            currentY = event.clientY - initialY;
+            xOffset = currentX; yOffset = currentY;
+            box.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        }
+    }
+
+    // নতুন পাসওয়ার্ড ভেরিফিকেশন (TAWSIF00)
+    function checkKey() {
+        if(document.getElementById("accessKey").value === "TAWSIF00") {
+            document.getElementById("loginUI").style.display = "none";
+            document.getElementById("predictionUI").style.display = "block";
+            startEngine();
+        } else { alert("Wrong Password!"); }
+    }
+
+    function startEngine() {
+        setInterval(() => {
+            let s = new Date().getSeconds();
+            let rem = 60 - (s % 60);
+            if (rem === 60) rem = 0;
+            document.getElementById("timer").innerText = "00:" + (rem < 10 ? "0"+rem : rem);
+            if(rem === 0 || rem === 59) {
+                const types = ["BIG", "SMALL"];
+                const res = types[Math.floor(Math.random() * types.length)];
+                let numStr = (res === "BIG") ? Math.floor(Math.random() * 5) + 5 : Math.floor(Math.random() * 5);
+                const el = document.getElementById("p_val");
+                el.innerText = `${res} (${numStr})`; 
+                el.className = "res-val " + res.toLowerCase();
+            }
+        }, 1000);
+    }
+</script>
+</body>
+</html>
